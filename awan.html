@@ -1,0 +1,140 @@
+﻿
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عَوْن - دليلك الخدمي الشامل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Cairo', sans-serif; transition: all 0.3s ease; }
+        body { 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+        }
+        .nav-btn.active {
+            background: #4f46e5;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
+        }
+        .operator-btn:hover { transform: translateY(-3px); }
+        .code-card:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="pb-20">
+
+    <header class="bg-indigo-700 text-white pt-12 pb-20 px-6 rounded-b-[3rem] shadow-2xl text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <i class="fas fa-mosque text-[15rem] absolute -bottom-10 -left-10"></i>
+            <i class="fas fa-mobile-alt text-[15rem] absolute -top-10 -right-10"></i>
+        </div>
+        <h1 class="text-5xl font-black mb-3 relative z-10">عَوْن</h1>
+        <p class="text-indigo-100 text-lg font-light relative z-10">كل ما تحتاجه في مكان واحد</p>
+    </header>
+
+    <main class="container mx-auto px-4 -mt-12 relative z-20">
+        
+        <div class="glass-card p-2 shadow-2xl mb-8 flex overflow-x-auto no-scrollbar">
+            <button onclick="openTab(event, 'telecom')" class="nav-btn active flex-1 py-4 px-6 rounded-2xl font-bold whitespace-nowrap">
+                <i class="fas fa-signal ml-2"></i>أكواد الهاتف
+            </button>
+            <button onclick="openTab(event, 'prayer')" class="nav-btn flex-1 py-4 px-6 rounded-2xl font-bold whitespace-nowrap text-gray-500">
+                <i class="fas fa-clock ml-2"></i>مواقيت الصلاة
+            </button>
+            <button onclick="openTab(event, 'health')" class="nav-btn flex-1 py-4 px-6 rounded-2xl font-bold whitespace-nowrap text-gray-500">
+                <i class="fas fa-heartbeat ml-2"></i>الطوارئ
+            </button>
+        </div>
+
+        <div id="telecom" class="tab-content active animate__animated animate__fadeIn">
+            <div class="grid grid-cols-3 gap-4 mb-8">
+                <button onclick="filterTelecom('mobilis')" class="operator-btn bg-white border-b-4 border-green-600 p-4 rounded-2xl shadow-lg">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Mobilis_Logo.svg/1200px-Mobilis_Logo.svg.png" class="h-8 mx-auto mb-2 object-contain" alt="Mobilis">
+                    <span class="text-xs font-black text-green-700">موبيليس</span>
+                </button>
+                <button onclick="filterTelecom('ooredoo')" class="operator-btn bg-white border-b-4 border-red-600 p-4 rounded-2xl shadow-lg">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Ooredoo_logo.svg/2560px-Ooredoo_logo.svg.png" class="h-8 mx-auto mb-2 object-contain" alt="Ooredoo">
+                    <span class="text-xs font-black text-red-700">أوريدو</span>
+                </button>
+                <button onclick="filterTelecom('djezzy')" class="operator-btn bg-white border-b-4 border-amber-500 p-4 rounded-2xl shadow-lg">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Djezzy_logo.svg/2560px-Djezzy_logo.svg.png" class="h-8 mx-auto mb-2 object-contain" alt="Djezzy">
+                    <span class="text-xs font-black text-amber-600">جازي</span>
+                </button>
+            </div>
+            <div id="telecom-list" class="space-y-4"></div>
+        </div>
+
+        <div id="prayer" class="tab-content hidden">
+            <div class="bg-gradient-to-br from-amber-400 to-amber-600 p-8 rounded-[2.5rem] shadow-2xl text-white text-center">
+                <i class="fas fa-moon text-5xl mb-4"></i>
+                <h3 class="text-3xl font-black mb-6">مواقيت الصلاة</h3>
+                <div class="grid grid-cols-2 gap-4" id="prayer-list"></div>
+            </div>
+        </div>
+
+        <div id="health" class="tab-content hidden">
+            <div class="grid gap-4">
+                <a href="tel:14" class="bg-white p-6 rounded-3xl shadow-xl flex items-center justify-between border-r-8 border-red-500">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-red-50 p-4 rounded-2xl text-red-600"><i class="fas fa-truck-medical text-2xl"></i></div>
+                        <div><h4 class="font-black text-xl">الحماية المدنية</h4><p class="text-gray-400 text-sm">اتصال سريع ومجاني</p></div>
+                    </div>
+                    <span class="text-2xl font-black text-red-600">14</span>
+                </a>
+                </div>
+        </div>
+
+    </main>
+
+    <div class="fixed bottom-6 left-6 group">
+        <a id="shareWA" href="#" class="bg-green-500 text-white w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-3xl hover:scale-110 active:scale-95 border-4 border-white">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        const telecomData = {
+            mobilis: [{t: "الرصيد", c: "*222#"}, {t: "الإنترنت", c: "*600#"}, {t: "رقمي", c: "*101#"}],
+            ooredoo: [{t: "الرصيد", c: "*200#"}, {t: "الإنترنت", c: "*151#"}, {t: "رقمي", c: "*113#"}],
+            djezzy: [{t: "الرصيد", c: "*710#"}, {t: "عروض جازي", c: "*777#"}, {t: "رقمي", c: "*99#"}]
+        };
+
+        const prayers = [{n: "الفجر", t: "06:10"}, {n: "الظهر", t: "12:55"}, {n: "العصر", t: "16:05"}, {n: "المغرب", t: "18:25"}, {n: "العشاء", t: "19:45"}];
+
+        function openTab(evt, tabName) {
+            document.querySelectorAll(".tab-content").forEach(t => t.classList.add("hidden"));
+            document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active", "text-gray-500"));
+            document.getElementById(tabName).classList.remove("hidden");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function filterTelecom(op) {
+            const list = document.getElementById('telecom-list');
+            const colors = { mobilis: 'green', ooredoo: 'red', djezzy: 'amber' };
+            list.innerHTML = telecomData[op].map(item => `
+                <div class="code-card bg-white p-6 rounded-[2rem] shadow-lg flex justify-between items-center border-l-[12px] border-${colors[op]}-600">
+                    <div><h4 class="font-black text-gray-800 text-xl">${item.t}</h4></div>
+                    <a href="tel:${item.c.replace('#', '%23')}" class="bg-${colors[op]}-600 text-white px-8 py-3 rounded-2xl font-black shadow-lg text-lg">${item.c}</a>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('prayer-list').innerHTML = prayers.map(p => `
+            <div class="bg-white/20 backdrop-blur-md p-4 rounded-2xl border border-white/30">
+                <p class="text-sm font-bold opacity-80">${p.n}</p>
+                <p class="text-2xl font-black">${p.t}</p>
+            </div>
+        `).join('');
+
+        filterTelecom('mobilis');
+    </script>
+</body>
+</html>
